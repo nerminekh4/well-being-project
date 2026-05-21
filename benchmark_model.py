@@ -1,6 +1,6 @@
 from sklearn.model_selection import StratifiedKFold, cross_val_score, GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
-
+from sklearn.ensemble import RandomForestClassifier
 
 
 def find_optimal_params(
@@ -37,8 +37,21 @@ def find_optimal_model(
 		scoring="f1_weighted",
 	):
 	
+	# Chaque entree associe un nom de modele a un couple
+	# (classe du modele, grille d'hyperparametres a explorer).
+	# Le Random Forest est un ensemble d'arbres de decision : il construit
+	# beaucoup d'arbres sur des echantillons bootstrap differents et fait
+	# voter leurs predictions (bagging). Ses hyperparametres principaux :
+	#   - n_estimators : le nombre d'arbres dans la foret
+	#   - max_depth    : la profondeur maximale de chaque arbre
+	#   - max_features : le nombre de variables tirees au hasard a chaque coupe
 	dict_parms_per_model = {
 		"KNeighborsClassifier": (KNeighborsClassifier, {'n_neighbors': list(range(1, 100, 2))}),
+		"RandomForestClassifier": (RandomForestClassifier, {
+			'n_estimators': [100, 200, 300],
+			'max_depth': [5, 10, 20, None],
+			'max_features': ['sqrt', 'log2'],
+		}),
 	}
 
 	best_score = -float("inf")
