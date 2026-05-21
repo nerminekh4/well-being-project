@@ -1,10 +1,11 @@
 from data_loader import load_normalized_data
 from tqdm import tqdm
+from model_evaluation import BaseModel
 
 # La classe KNN encapsule toute la logique de l'algorithme.
 # Une classe regroupe des données (attributs) et des comportements (méthodes)
 # dans un seul objet cohérent. Ici, un objet KNN sait s'entraîner et prédire.
-class KNN:
+class KNN(BaseModel):
 
 	# __init__ est le "constructeur" : il s'exécute automatiquement dès qu'on
 	# crée un objet KNN (ex: KNN(n_neighbors=7)).
@@ -82,7 +83,7 @@ class KNN:
 	# On peut l'appeler directement : KNN.euclidian_distance(x1, x2)
 	@staticmethod
 	def euclidian_distance(x1, x2):
-		x1, x2 = list(x1), list(x2)[0]  # conversion en listes Python standard
+		x1, x2 = list(x1), list(x2)  # conversion en listes Python standard
 
 		# Formule : √[ Σ(aᵢ - bᵢ)² ]
 		# zip(strict=True) associe les features deux à deux et lève une erreur
@@ -106,7 +107,7 @@ if __name__ == "__main__":
 	X_normalized, Y, standard_scaler_object = load_normalized_data(file_path="bienetre.csv")
 	knn_object = KNN(n_neighbors=7)
 	knn_object.fit(X_normalized, Y)
-	print(knn_object.predict([X_normalized[7]]))
+	print(knn_object.predict(X_normalized[7]))
 	print(Y[7])
 
 
