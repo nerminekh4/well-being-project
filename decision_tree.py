@@ -247,7 +247,20 @@ class DecisionTree:
 
 		return current_node["predicted_label"]
 
+# Evaluation du modele : proportion de predictions correctes (accuracy)
+	# sur un jeu de test que le modele n'a pas vu pendant l'entrainement.
+	def evaluate(self, X_test, Y_test):
+		X_test_as_list = [list(current_row) for current_row in X_test]
+		Y_test_as_list = list(Y_test)
 
+		number_of_correct_predictions = 0
+		for current_row, true_label in zip(X_test_as_list, Y_test_as_list):
+			predicted_label = self.predict(current_row)
+			if predicted_label == true_label:
+				number_of_correct_predictions += 1
+
+		accuracy = number_of_correct_predictions / len(Y_test_as_list)
+		return accuracy
 
 
 if __name__ == "__main__":
